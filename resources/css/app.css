@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Design Spec */
+:root { 
+  --container: 1240px; 
+  --brand: #2f3e34; 
+  --soft: #f6f7f5; 
+  --text: #1f2933; 
+} 
+
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Body font removed to use Tailwind config */
+
+.container { 
+  max-width: var(--container); 
+  margin: 0 auto; 
+  padding: 0 32px; 
+  width: 100%;
+} 
+
+/* HERO */ 
+.hero { 
+  position: relative; 
+  height: 90vh; 
+  display: flex; 
+  align-items: center; 
+  width: 100%;
+} 
+
+@media (max-width: 768px) {
+  .hero {
+    align-items: flex-start;
+    padding-top: 140px; /* Move text up on mobile */
+  }
+}
+
+.hero-bg { 
+  position: absolute; 
+  inset: 0; 
+  background: linear-gradient(to left, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0) 100%), 
+              url('https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=2000&auto=format&fit=crop') 30% center/cover no-repeat; 
+  filter: contrast(1.1) brightness(0.95); 
+} 
+
+.hero-content { 
+  position: relative; 
+  max-width: 1207px; 
+} 
+
+.hero h1 { 
+  font-family: 'Playfair Display', serif; 
+  font-size: clamp(3rem, 6vw, 5rem); 
+  line-height: 1.1; 
+} 
+
+.hero p { 
+  margin-top: 32px; 
+  max-width: 520px; 
+  font-weight: 300; 
+  margin-bottom: 50px;
+} 
+
+/* SEÇÕES */ 
+section { 
+  padding: 60px 0; 
+  width: 100%;
+} 
+
+/* MANIFESTO */ 
+.manifesto-grid { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 120px; 
+  align-items: center; 
+} 
+
+.manifesto-image {
+  height: 600px;
+  background: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
+}
+
+/* CURADORIA */ 
+.collections-grid { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 64px; 
+} 
+
+/* PRODUTOS */ 
+.products-grid { 
+  display: grid; 
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 48px; 
+} 
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  max-width: 100%;
+}
+
+.product-info {
+  margin-top: 16px;
+}
+
+.product-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+/* BENEFÍCIOS */ 
+.benefits { 
+  background: var(--soft); 
+} 
+
+.benefits-grid { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 80px; 
+  text-align: center; 
+} 
+
+/* MOBILE */ 
+@media (max-width: 768px) { 
+  .container {
+    padding: 0 24px;
+  }
+
+  section { 
+    padding: 96px 0; 
+  } 
+
+  .manifesto-grid, 
+  .collections-grid, 
+  .products-grid, 
+  .benefits-grid { 
+    grid-template-columns: 1fr; 
+    gap: 48px; 
+  } 
+
+  .hero { 
+    height: 80vh; 
+  } 
+  
+  .manifesto-image {
+      height: 400px;
+  }
+}
+
+/* Utility for Reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+[data-reveal].visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .flex-shrink-0, .shrink-0 { 
+        flex-shrink: 0; 
+        width: 200px; 
+    }
+}
+
